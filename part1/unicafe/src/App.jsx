@@ -1,5 +1,17 @@
 import { useState } from 'react'
 
+const Button = (props) => {
+  return <button onClick={props.onClick}>{props.text}</button>
+}
+
+const StatisticLine = (props) => {
+  return (
+    <div>
+      {props.text} {props.value} {props.text === 'positive' ? '%': ''}
+    </div>
+  )
+}
+
 const Statistics = (props) => {
   if (props.total === 0) {
     return (
@@ -12,19 +24,11 @@ const Statistics = (props) => {
   return (
     <div>
       <h2>statistics</h2>
-      <p>
-        good {props.good}
-        <br />
-        neutral {props.neutral}
-        <br />
-        bad {props.bad}
-        <br />
-        all {props.total}
-        <br />
-        average {props.avg}
-        <br />
-        positive {props.percentage} %
-      </p>
+      <StatisticLine text='good' value={props.good}/>
+      <StatisticLine text='neutral' value={props.neutral}/>
+      <StatisticLine text='bad' value={props.bad}/>
+      <StatisticLine text='all' value={props.total}/>
+      <StatisticLine text='positive' value={props.percentage}/>
     </div>
   );
 }
@@ -57,9 +61,10 @@ const App = () => {
   return (
     <div>
       <h1>give feedback</h1>
-      <button onClick={handleGoodClick}>good</button>
-      <button onClick={handleNeutralClick}>neutral</button>
-      <button onClick={handleBadClick}>bad</button>
+      <Button onClick={handleGoodClick} text='good' />
+      <Button onClick={handleNeutralClick} text='neutral' />
+      <Button onClick={handleBadClick} text='bad' />
+
       <Statistics
         good={good}
         bad={bad}
