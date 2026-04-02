@@ -21,6 +21,10 @@ const App = () => {
     setBad(updatedBad)
   }
 
+  const total = good + neutral + bad
+  const avg = (good - bad) / total
+  const percentage = (good / total) * 100
+
   return (
     <div>
       <h1>give feedback</h1>
@@ -28,9 +32,19 @@ const App = () => {
       <button onClick={handleNeutralClick}>neutral</button>
       <button onClick={handleBadClick}>bad</button>
       <h2>statistics</h2>
-      <p>good {good}</p>
-      <p>neutral {neutral}</p>
-      <p>bad {bad}</p>
+      <p>
+        good {good}
+        <br />
+        neutral {neutral}
+        <br />
+        bad {bad}
+        <br />
+        all {total}
+        <br />
+        average {avg || 0}
+        <br />
+        positive {percentage || 0} %
+      </p>
     </div>
   );
 }
