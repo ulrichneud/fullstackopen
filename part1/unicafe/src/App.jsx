@@ -1,6 +1,14 @@
 import { useState } from 'react'
 
 const Statistics = (props) => {
+  if (props.total === 0) {
+    return (
+      <div>
+        <h2>statistics</h2>
+        <p>No feedback given</p>
+      </div>
+    )
+  }
   return (
     <div>
       <h2>statistics</h2>
@@ -13,9 +21,9 @@ const Statistics = (props) => {
         <br />
         all {props.total}
         <br />
-        average {props.avg || 0}
+        average {props.avg}
         <br />
-        positive {props.percentage || 0} %
+        positive {props.percentage} %
       </p>
     </div>
   );
